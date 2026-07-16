@@ -5,12 +5,11 @@ const API = axios.create({
 });
 
 API.interceptors.request.use((config) => {
-
   const token = localStorage.getItem("token");
 
   if (token) {
-    config.headers = config.headers || {};
-    config.headers.Authorization = `Bearer ${token}`;
+    // Safer way to set headers in Axios
+    config.headers.set("Authorization", `Bearer ${token}`);
   }
 
   return config;
